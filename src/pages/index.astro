@@ -40,7 +40,6 @@ const posts = (await getCollection('blog'))
 							</li>
 						))}
 					</ul>
-					<a href="/blog" class="all-link">All posts →</a>
 				</section>
 			)}
 		</main>
@@ -84,15 +83,13 @@ const posts = (await getCollection('blog'))
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
 		color: rgb(var(--gray));
-		margin-bottom: 1.5em;
+		margin-bottom: 0.6em;
 	}
 	ul {
 		list-style: none;
 		padding: 0;
 		margin: 0 0 1.5em;
 	}
-	ul li { border-bottom: 1px solid rgb(var(--gray-light)); }
-	ul li:first-child { border-top: 1px solid rgb(var(--gray-light)); }
 	ul li a {
 		display: flex;
 		justify-content: space-between;
@@ -110,14 +107,6 @@ const posts = (await getCollection('blog'))
 		white-space: nowrap;
 		flex-shrink: 0;
 	}
-	.all-link {
-		font-size: 0.8rem;
-		font-weight: 500;
-		letter-spacing: 0.04em;
-		text-decoration: none;
-		color: rgb(var(--gray));
-	}
-	.all-link:hover { color: var(--accent); }
 
 	@media (max-width: 600px) {
 		.hero { padding: 3em 0 2.5em; }

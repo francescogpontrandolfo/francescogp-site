@@ -1,13 +1,7 @@
----
-import HeaderLink from './HeaderLink.astro';
----
-
 <header>
 	<nav>
 		<a href="/" class="site-name">Francesco G. Pontrandolfo</a>
 		<div class="nav-links">
-			<HeaderLink href="/apps">Apps</HeaderLink>
-			<HeaderLink href="/blog">Blog</HeaderLink>
 			<div class="social-icons">
 				<a href="https://www.linkedin.com/in/francescogp/" target="_blank" rel="noopener" aria-label="LinkedIn">
 					<svg viewBox="0 0 16 16" aria-hidden="true" width="17" height="17" fill="currentColor">
@@ -65,9 +59,4 @@ import HeaderLink from './HeaderLink.astro';
 		transition: color 0.15s;
 	}
 	.social-icons a:hover { color: rgb(var(--black)); }
-
-	@media (max-width: 720px) {
-		header { padding: 0 1em; }
-		.nav-links { gap: 0.75rem; }
-	}
 </style>
