@@ -27,7 +27,7 @@ body {
 	line-height: 1.75;
 	background: var(--cream);
 	color: rgb(var(--black));
-	margin: 56px auto;
+	margin: 64px auto;
 	padding: 0;
 	text-align: left;
 	word-wrap: break-word;
@@ -109,10 +109,19 @@ hr {
 table { width: 100%; }
 
 @media (max-width: 720px) {
-	body { font-size: 16px; margin: 28px 14px; }
+	body { font-size: 16px; margin: 64px 14px; }
 	main { padding: 2em 1em; }
 	h1 { font-size: 2.6em; }
 }
+
+/* Articles: olive trees only in a band above and below, so nothing distracts while reading. */
+html.reading {
+	background:
+		url('/ulivo.svg') center top / 64px 64px repeat-x,
+		url('/ulivo.svg') center bottom / 64px 64px repeat-x,
+		var(--cream);
+}
+html.reading body { margin: 64px auto; }
 
 .sr-only {
 	border: 0;
