@@ -33,6 +33,80 @@ const { title, description, pubDate, updatedDate } = Astro.props;
 			<a href="/" class="back-button end">← Home</a>
 		</main>
 		<Footer />
+		<script is:inline>
+			(() => {
+				const A4 = 297 / 210;
+				const MIN_HEIGHT = 1131; // As tall as on desktop: a true A4 sheet on a phone would hold only a few lines.
+				const article = document.querySelector('article');
+				const prose = article.querySelector('.prose');
+				const intro = [document.querySelector('.back-button'), article.querySelector('.post-header')];
+				const end = document.querySelector('.back-button.end');
+				const footer = document.querySelector('footer');
+				const blocks = [...prose.children];
+				const isHeading = (el) => /^H[1-6]$/.test(el.tagName);
+				let width = 0;
+
+				function layout() {
+					width = document.body.clientWidth;
+					const height = Math.max(Math.round(width * A4), MIN_HEIGHT);
+					const sheets = [];
+					let body, flow;
+					article.replaceChildren();
+
+					const newSheet = () => {
+						const sheet = document.createElement('section');
+						sheet.className = 'sheet';
+						sheet.style.height = `${height}px`;
+						body = document.createElement('div');
+						body.className = 'sheet-body';
+						flow = prose.cloneNode(false);
+						const number = document.createElement('div');
+						number.className = 'sheet-number';
+						body.append(flow);
+						sheet.append(body, number);
+						article.append(sheet);
+						sheets.push(sheet);
+					};
+					const overflows = (el) =>
+						el.getBoundingClientRect().bottom > body.getBoundingClientRect().bottom;
+
+					newSheet();
+					body.prepend(...intro);
+					for (const block of blocks) {
+						flow.append(block);
+						if (!overflows(block)) continue;
+						const moved = [block];
+						while (moved[0].previousElementSibling && isHeading(moved[0].previousElementSibling)) {
+							moved.unshift(moved[0].previousElementSibling);
+						}
+						if (moved[0].previousElementSibling || sheets.length === 1) {
+							newSheet();
+							flow.append(...moved);
+						}
+						// A block taller than a whole sheet stretches its sheet instead of being cut.
+						if (overflows(block)) sheets.at(-1).style.height = 'auto';
+					}
+					body.append(end);
+					if (overflows(end)) {
+						const last = flow.lastElementChild;
+						newSheet();
+						flow.append(last);
+						body.append(end);
+					}
+					sheets.forEach((sheet, i) => {
+						sheet.lastElementChild.textContent = `${i + 1} / ${sheets.length}`;
+					});
+					sheets.at(-1).lastElementChild.replaceWith(footer);
+				}
+
+				document.documentElement.classList.add('paged');
+				layout();
+				document.fonts.ready.then(layout);
+				addEventListener('resize', () => {
+					if (document.body.clientWidth !== width) layout();
+				});
+			})();
+		</script>
 	</body>
 </html>
 

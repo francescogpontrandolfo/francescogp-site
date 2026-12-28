@@ -126,6 +126,44 @@ html.reading {
 		var(--sage);
 }
 
+/* Articles split into A4 sheets by the script in BlogPost.astro. Without it, they stay one long sheet. */
+html.paged body { background: none; }
+html.paged main {
+	width: auto;
+	max-width: none;
+	padding: 0;
+}
+.sheet {
+	display: flex;
+	flex-direction: column;
+	padding: 48px 76px 0;
+	background: var(--paper);
+}
+.sheet + .sheet { margin-top: 32px; }
+.sheet-body {
+	flex: 1;
+	min-height: 0;
+	display: flow-root;
+}
+.sheet .prose > :first-child { margin-top: 0; }
+.sheet > footer,
+.sheet-number {
+	flex: none;
+	height: 80px;
+	padding: 0;
+	border: 0;
+	display: flex;
+	align-items: center;
+	align-content: center;
+	justify-content: center;
+	font-size: 0.8rem;
+	color: rgb(var(--gray));
+}
+@media (max-width: 720px) {
+	.sheet { padding: 32px 24px 0; }
+	.sheet + .sheet { margin-top: 24px; }
+}
+
 .sr-only {
 	border: 0;
 	padding: 0;
