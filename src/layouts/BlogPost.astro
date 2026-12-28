@@ -44,6 +44,42 @@ const { title, description, pubDate, updatedDate } = Astro.props;
 				const footer = document.querySelector('footer');
 				const blocks = [...prose.children];
 				const isHeading = (el) => /^H[1-6]$/.test(el.tagName);
+				const isText = (el) => el?.tagName === 'P' && !el.querySelector('img');
+				const lineHeight = (el) => parseFloat(getComputedStyle(el).lineHeight);
+				const lineCount = (el) => Math.round(el.getBoundingClientRect().height / lineHeight(el));
+
+				// Splits a paragraph after `keep` lines and returns the rest, or null if either
+				// part would be shorter than two lines.
+				function split(el, keep) {
+					keep = Math.min(keep, lineCount(el) - 2);
+					if (keep < 2) return null;
+					const limit = el.getBoundingClientRect().top + keep * lineHeight(el);
+					const range = document.createRange();
+					const texts = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+					while (texts.nextNode()) {
+						const node = texts.currentNode;
+						const isBelow = (i) => {
+							range.setStart(node, i);
+							range.setEnd(node, i + 1);
+							const rect = range.getBoundingClientRect();
+							return rect.height > 0 && (rect.top + rect.bottom) / 2 > limit;
+						};
+						if (!node.length || !isBelow(node.length - 1)) continue;
+						let low = 0;
+						let high = node.length - 1;
+						while (low < high) {
+							const mid = (low + high) >> 1;
+							if (isBelow(mid)) high = mid;
+							else low = mid + 1;
+						}
+						range.setStart(node, low);
+						range.setEnd(el, el.childNodes.length);
+						const rest = el.cloneNode(false);
+						rest.append(range.extractContents());
+						return rest;
+					}
+					return null;
+				}
 				let width = 0;
 
 				function layout() {
@@ -68,23 +104,45 @@ const { title, description, pubDate, updatedDate } = Astro.props;
 						sheets.push(sheet);
 					};
 					const overflows = (el) =>
-						el.getBoundingClientRect().bottom > body.getBoundingClientRect().bottom;
+						el.getBoundingClientRect().bottom > body.getBoundingClientRect().bottom + 1;
 
 					newSheet();
 					body.prepend(...intro);
-					for (const block of blocks) {
+					const queue = blocks.map((block) => block.cloneNode(true));
+					while (queue.length) {
+						const block = queue.shift();
 						flow.append(block);
 						if (!overflows(block)) continue;
+
+						if (isText(block)) {
+							const space = body.getBoundingClientRect().bottom - block.getBoundingClientRect().top;
+							const rest = split(block, Math.floor(space / lineHeight(block)));
+							if (rest) {
+								queue.unshift(rest);
+								newSheet();
+								continue;
+							}
+						}
+
 						const moved = [block];
+						const before = block.previousElementSibling;
+						// A chart takes the text that introduces it along to the next sheet.
+						if (!isText(block) && !isHeading(block) && isText(before)) {
+							const rest = split(before, Infinity);
+							if (rest) before.after(rest);
+							moved.unshift(rest ?? before);
+						}
 						while (moved[0].previousElementSibling && isHeading(moved[0].previousElementSibling)) {
 							moved.unshift(moved[0].previousElementSibling);
 						}
 						if (moved[0].previousElementSibling || sheets.length === 1) {
-							newSheet();
-							flow.append(...moved);
+							moved.forEach((el) => el.remove());
+							queue.unshift(...moved);
+						} else {
+							// Taller than a whole sheet: stretch the sheet instead of cutting the block.
+							sheets.at(-1).style.height = 'auto';
 						}
-						// A block taller than a whole sheet stretches its sheet instead of being cut.
-						if (overflows(block)) sheets.at(-1).style.height = 'auto';
+						if (queue.length) newSheet();
 					}
 					body.append(end);
 					if (overflows(end)) {
