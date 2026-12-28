@@ -15,13 +15,19 @@
 	box-sizing: border-box;
 }
 
+/* Silk-tie background: pixel olive trees, with the page as a sheet on top. */
+html {
+	background: #D9601A url('/ulivo.svg') center top / 64px 64px;
+}
+
 body {
+	max-width: 800px;
 	font-family: var(--font-sans);
 	font-size: 15px;
 	line-height: 1.75;
 	background: var(--cream);
 	color: rgb(var(--black));
-	margin: 0;
+	margin: 56px auto;
 	padding: 0;
 	text-align: left;
 	word-wrap: break-word;
@@ -103,7 +109,7 @@ hr {
 table { width: 100%; }
 
 @media (max-width: 720px) {
-	body { font-size: 16px; }
+	body { font-size: 16px; margin: 28px 14px; }
 	main { padding: 2em 1em; }
 	h1 { font-size: 2.6em; }
 }
