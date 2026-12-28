@@ -4,6 +4,7 @@ const today = new Date();
 
 <footer>
 	<span>&copy; {today.getFullYear()} Francesco G. Pontrandolfo</span>
+	<a href="https://www.linkedin.com/in/francescogp/" target="_blank" rel="noopener">LinkedIn</a>
 	<a href="https://github.com/francescogpontrandolfo" target="_blank" rel="noopener">GitHub</a>
 </footer>
 
@@ -12,7 +13,8 @@ const today = new Date();
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		gap: 2rem;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.5rem;
 		padding: 2.5em 1em;
 		border-top: 1px solid rgb(var(--gray-light));
 		color: rgb(var(--gray));
@@ -25,5 +27,9 @@ const today = new Date();
 	}
 	footer a:hover {
 		color: rgb(var(--black));
+	}
+
+	@media (max-width: 480px) {
+		footer span { width: 100%; text-align: center; }
 	}
 </style>
