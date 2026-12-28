@@ -1,6 +1,7 @@
 :root {
 	--accent: #B85C38;
 	--accent-dark: #8F3E20;
+	--orange: #D9601A;
 	--black: 26, 23, 20;
 	--gray: 130, 119, 108;
 	--gray-light: 228, 220, 209;
@@ -9,6 +10,7 @@
 	--box-shadow: 0 2px 6px rgba(var(--gray), 15%), 0 8px 24px rgba(var(--gray), 20%);
 	--font-serif: 'Cormorant Garamond', Georgia, serif;
 	--font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+	--font-reading: 'Helvetica Neue', 'Inter', sans-serif;
 }
 
 *, *::before, *::after {
@@ -17,7 +19,7 @@
 
 /* Silk-tie background: pixel olive trees, with the page as a sheet on top. */
 html {
-	background: #D9601A url('/ulivo.svg') center top / 64px 64px;
+	background: var(--orange) url('/ulivo.svg') center top / 64px 64px;
 }
 
 body {
@@ -69,7 +71,6 @@ a {
 a:hover { color: var(--accent-dark); }
 
 p { margin-bottom: 1em; }
-.prose p { margin-bottom: 1.6em; }
 
 img {
 	max-width: 100%;
@@ -92,14 +93,12 @@ pre {
 pre > code { all: unset; }
 
 blockquote {
-	border-left: 2px solid var(--accent);
-	padding: 0.2em 0 0.2em 1.4em;
-	margin: 1.5em 0;
-	font-family: var(--font-serif);
-	font-size: 1.25em;
-	font-style: italic;
-	color: rgb(var(--gray-dark));
+	border-left: 1px solid #000;
+	padding: 1em 0 1em 1.1em;
+	margin: 1.2em 0;
 }
+/* Quoting your own earlier writing: <blockquote class="own"> */
+blockquote.own { border-color: var(--orange); }
 
 hr {
 	border: none;
@@ -107,7 +106,9 @@ hr {
 	margin: 2.5em 0;
 }
 
-table { width: 100%; }
+table { width: 100%; border-collapse: collapse; margin: 1.2em 0; }
+th, td { border: 1px solid #CCC; padding: 0.4em; text-align: center; }
+th { font-size: 0.85em; font-weight: 500; }
 
 @media (max-width: 720px) {
 	body { font-size: 16px; margin: 64px 14px; }

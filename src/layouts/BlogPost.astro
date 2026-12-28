@@ -57,24 +57,50 @@ const { title, description, pubDate, updatedDate } = Astro.props;
 		color: rgb(var(--gray));
 	}
 	.post-header h1 {
+		text-wrap: wrap;
 		font-weight: 500;
 		line-height: 1.2;
 		margin: 0;
 	}
+	@media (min-width: 721px) {
+		.post-header h1 { font-size: 1.8rem; }
+	}
+	/* Sans text, black links with a thin orange underline. */
 	.prose {
-		font-size: 1.05rem;
-		line-height: 1.85;
-		color: rgb(var(--gray-dark));
+		font-family: var(--font-reading);
+		font-size: 17px;
+		font-weight: 400;
+		line-height: 1.4;
+		color: #1A1A1A;
+	}
+	.prose :global(p),
+	.prose :global(ul),
+	.prose :global(ol) {
+		margin: 0 0 1em;
+	}
+	.prose :global(ul),
+	.prose :global(ol) {
+		padding-left: 1.1em;
 	}
 	.prose :global(h2),
 	.prose :global(h3),
 	.prose :global(h4) {
-		margin-top: 2em;
-		color: rgb(var(--black));
+		font-family: inherit;
+		font-weight: 500;
+		line-height: 1.3;
+		margin: 1.4em 0 0.8em;
+		color: inherit;
 	}
+	.prose :global(h2) { font-size: 20px; }
+	.prose :global(h3) { font-size: 18px; }
+	.prose :global(h4) { font-size: 17px; }
+	.prose :global(blockquote > :last-child) { margin-bottom: 0; }
 	.prose :global(a) {
-		color: var(--accent);
+		font-weight: 500;
+		color: inherit;
+		text-decoration-color: var(--orange);
 	}
+	.prose :global(a:hover) { color: var(--accent-dark); }
 	.back-button {
 		display: inline-block;
 		margin-bottom: 2.5em;
