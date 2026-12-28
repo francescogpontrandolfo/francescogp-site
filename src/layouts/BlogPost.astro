@@ -57,9 +57,13 @@ const { title, description, pubDate, updatedDate } = Astro.props;
 		color: rgb(var(--gray));
 	}
 	.post-header h1 {
+		text-wrap: wrap;
 		font-weight: 500;
 		line-height: 1.2;
 		margin: 0;
+	}
+	@media (min-width: 721px) {
+		.post-header h1 { font-size: 1.8rem; }
 	}
 	/* Sans text, black links with a thin orange underline. */
 	.prose {
@@ -67,10 +71,7 @@ const { title, description, pubDate, updatedDate } = Astro.props;
 		font-size: 17px;
 		font-weight: 400;
 		line-height: 1.4;
-		color: #000;
-		/* The site-wide smoothing makes the text thinner. */
-		-webkit-font-smoothing: auto;
-		-moz-osx-font-smoothing: auto;
+		color: #1A1A1A;
 	}
 	.prose :global(p),
 	.prose :global(ul),
