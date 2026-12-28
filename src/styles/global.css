@@ -6,6 +6,7 @@
 	--gray-light: 228, 220, 209;
 	--gray-dark: 55, 48, 40;
 	--paper: #FFFFFF;
+	--sage: #E9EFDF;
 	--box-shadow: 0 2px 6px rgba(var(--gray), 15%), 0 8px 24px rgba(var(--gray), 20%);
 	--font-serif: 'Cormorant Garamond', Georgia, serif;
 	--font-sans: 'Inter', system-ui, -apple-system, sans-serif;
@@ -114,14 +115,16 @@ table { width: 100%; }
 	h1 { font-size: 2.6em; }
 }
 
-/* Articles: olive trees only in a band above and below, so nothing distracts while reading. */
+/* Articles: a white sheet on plain sage. The olive trees only show behind its top and bottom edges. */
 html.reading {
+	--trees: url('/ulivo.svg');
 	background:
-		url('/ulivo.svg') center top / 64px 64px repeat-x,
-		url('/ulivo.svg') center bottom / 64px 64px repeat-x,
-		var(--paper);
+		var(--trees) center top / 64px 64px repeat-x,
+		var(--trees) center top 64px / 64px 64px repeat-x,
+		var(--trees) center bottom / 64px 64px repeat-x,
+		var(--trees) center bottom 64px / 64px 64px repeat-x,
+		var(--sage);
 }
-html.reading body { margin: 64px auto; }
 
 .sr-only {
 	border: 0;
