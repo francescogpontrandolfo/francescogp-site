@@ -5,7 +5,7 @@
 	--gray: 130, 119, 108;
 	--gray-light: 228, 220, 209;
 	--gray-dark: 55, 48, 40;
-	--cream: #F8F4EE;
+	--paper: #FFFFFF;
 	--box-shadow: 0 2px 6px rgba(var(--gray), 15%), 0 8px 24px rgba(var(--gray), 20%);
 	--font-serif: 'Cormorant Garamond', Georgia, serif;
 	--font-sans: 'Inter', system-ui, -apple-system, sans-serif;
@@ -25,9 +25,9 @@ body {
 	font-family: var(--font-sans);
 	font-size: 15px;
 	line-height: 1.75;
-	background: var(--cream);
+	background: var(--paper);
 	color: rgb(var(--black));
-	margin: 56px auto;
+	margin: 64px auto;
 	padding: 0;
 	text-align: left;
 	word-wrap: break-word;
@@ -109,10 +109,19 @@ hr {
 table { width: 100%; }
 
 @media (max-width: 720px) {
-	body { font-size: 16px; margin: 28px 14px; }
+	body { font-size: 16px; margin: 64px 14px; }
 	main { padding: 2em 1em; }
 	h1 { font-size: 2.6em; }
 }
+
+/* Articles: olive trees only in a band above and below, so nothing distracts while reading. */
+html.reading {
+	background:
+		url('/ulivo.svg') center top / 64px 64px repeat-x,
+		url('/ulivo.svg') center bottom / 64px 64px repeat-x,
+		var(--paper);
+}
+html.reading body { margin: 64px auto; }
 
 .sr-only {
 	border: 0;
