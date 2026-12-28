@@ -5,7 +5,7 @@
 	--gray: 130, 119, 108;
 	--gray-light: 228, 220, 209;
 	--gray-dark: 55, 48, 40;
-	--cream: #F8F4EE;
+	--paper: #FFFFFF;
 	--box-shadow: 0 2px 6px rgba(var(--gray), 15%), 0 8px 24px rgba(var(--gray), 20%);
 	--font-serif: 'Cormorant Garamond', Georgia, serif;
 	--font-sans: 'Inter', system-ui, -apple-system, sans-serif;
@@ -25,7 +25,7 @@ body {
 	font-family: var(--font-sans);
 	font-size: 15px;
 	line-height: 1.75;
-	background: var(--cream);
+	background: var(--paper);
 	color: rgb(var(--black));
 	margin: 64px auto;
 	padding: 0;
@@ -119,7 +119,7 @@ html.reading {
 	background:
 		url('/ulivo.svg') center top / 64px 64px repeat-x,
 		url('/ulivo.svg') center bottom / 64px 64px repeat-x,
-		var(--cream);
+		var(--paper);
 }
 html.reading body { margin: 64px auto; }
 
