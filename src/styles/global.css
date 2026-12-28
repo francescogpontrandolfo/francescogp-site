@@ -48,14 +48,15 @@ h1, h2, h3, h4, h5, h6 {
 	font-weight: 500;
 	color: rgb(var(--black));
 	line-height: 1.15;
+	text-wrap: balance;
 	margin: 0 0 0.5em 0;
 }
 
-h1 { font-size: 3.5em; }
-h2 { font-size: 2.2em; }
-h3 { font-size: 1.6em; }
-h4 { font-size: 1.3em; }
-h5 { font-size: 1.1em; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.15rem; }
+h5 { font-size: 1.05rem; }
 
 strong, b { font-weight: 500; }
 
@@ -111,17 +112,24 @@ table { width: 100%; }
 @media (max-width: 720px) {
 	body { font-size: 16px; margin: 64px 14px; }
 	main { padding: 2em 1em; }
-	h1 { font-size: 2.6em; }
+	h1 { font-size: 1.7rem; }
+	h2 { font-size: 1.4rem; }
 }
 
-/* Articles: olive trees only in a band above and below, so nothing distracts while reading. */
+/* Articles: one sheet of white paper on white, set off by a shadow. The olive trees only show behind its top and bottom edges. */
 html.reading {
+	--trees: url('/ulivo.svg');
 	background:
-		url('/ulivo.svg') center top / 64px 64px repeat-x,
-		url('/ulivo.svg') center bottom / 64px 64px repeat-x,
+		var(--trees) center top / 64px 64px repeat-x,
+		var(--trees) center top 64px / 64px 64px repeat-x,
+		var(--trees) center bottom / 64px 64px repeat-x,
+		var(--trees) center bottom 64px / 64px 64px repeat-x,
 		var(--paper);
 }
-html.reading body { margin: 64px auto; }
+
+html.reading body {
+	box-shadow: 0 0 1px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.08), 0 10px 30px rgba(0, 0, 0, 0.12);
+}
 
 .sr-only {
 	border: 0;
