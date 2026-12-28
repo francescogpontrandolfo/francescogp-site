@@ -9,8 +9,7 @@
 	--paper: #FFFFFF;
 	--box-shadow: 0 2px 6px rgba(var(--gray), 15%), 0 8px 24px rgba(var(--gray), 20%);
 	--font-serif: 'Cormorant Garamond', Georgia, serif;
-	--font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-	--font-reading: 'Helvetica Neue', 'Inter', sans-serif;
+	--font-sans: 'Albert Sans', system-ui, -apple-system, sans-serif;
 }
 
 *, *::before, *::after {
