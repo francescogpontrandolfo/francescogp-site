@@ -15,6 +15,7 @@ const { title, description, pubDate, updatedDate } = Astro.props;
 	</head>
 	<body>
 		<main>
+			<a href="/" class="back-button">← Home</a>
 			<article>
 				<header class="post-header">
 					<p class="post-meta">
@@ -29,7 +30,7 @@ const { title, description, pubDate, updatedDate } = Astro.props;
 					<slot />
 				</div>
 			</article>
-			<a href="/" class="back-link">← Home</a>
+			<a href="/" class="back-button end">← Home</a>
 		</main>
 		<Footer />
 	</body>
@@ -37,7 +38,7 @@ const { title, description, pubDate, updatedDate } = Astro.props;
 
 <style>
 	main {
-		padding-top: 4em;
+		padding-top: 2em;
 		padding-bottom: 4em;
 	}
 	.post-header {
@@ -75,16 +76,23 @@ const { title, description, pubDate, updatedDate } = Astro.props;
 	.prose :global(a) {
 		color: var(--accent);
 	}
-	.back-link {
+	.back-button {
 		display: inline-block;
-		margin-top: 3em;
+		margin-bottom: 2.5em;
+		padding: 0.45em 1em;
+		border: 1px solid currentColor;
+		border-radius: 999px;
 		font-size: 0.85rem;
 		font-weight: 500;
-		letter-spacing: 0.04em;
-		color: rgb(var(--gray));
+		line-height: 1.5;
+		color: var(--accent-dark);
 		text-decoration: none;
+		transition: background 0.15s, color 0.15s;
 	}
-	.back-link:hover {
-		color: var(--accent);
+	.back-button:hover {
+		background: var(--accent-dark);
+		border-color: var(--accent-dark);
+		color: var(--cream);
 	}
+	.back-button.end { margin: 2.5em 0 0; }
 </style>
