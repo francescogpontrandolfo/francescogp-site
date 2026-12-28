@@ -65,4 +65,9 @@ import HeaderLink from './HeaderLink.astro';
 		transition: color 0.15s;
 	}
 	.social-icons a:hover { color: rgb(var(--black)); }
+
+	@media (max-width: 720px) {
+		header { padding: 0 1em; }
+		.nav-links { gap: 0.75rem; }
+	}
 </style>
